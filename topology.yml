@@ -1,0 +1,39 @@
+name: branch-office-debian-testing
+
+hosts:
+  - name: client
+    base_box:
+      image: debian-12-x86_64
+      mgmt_user: debian
+    flavor: standard.small
+
+routers:
+  - name: branch-office
+    base_box:
+      image: Branch-Office-Router-Debian
+      mgmt_user: debian
+    flavor: standard.small
+
+wan:
+  name: wan
+  cidr: 100.64.1.0/24
+
+networks:
+  - name: branch-lan
+    cidr: 10.50.20.0/24
+    accessible_by_user: true
+
+net_mappings:
+  - host: client
+    network: branch-lan
+    ip: 10.50.20.10
+
+router_mappings:
+  - router: branch-office
+    network: branch-lan
+    ip: 10.50.20.1
+
+groups:
+  - name: mcte-vms
+    nodes:
+      - branch-office
