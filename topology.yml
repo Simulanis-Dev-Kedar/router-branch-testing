@@ -10,7 +10,7 @@ hosts:
 routers:
   - name: branch-office
     base_box:
-      image: Branch-Office-Router-Debian
+      image: Branch-Office-Router-v1.1
       mgmt_user: debian
     flavor: standard.small
 
